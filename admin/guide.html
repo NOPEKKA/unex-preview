@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNEX Admin</title>
+<meta name="claude:search" content="คู่มือส่งต่อแอปแอดมิน UNEX ให้โปรแกรมเมอร์ มีตัวอย่างหน้าจอแอดมินทุกหน้าให้กดดูได้ พร้อมขั้นตอนรวมโค้ดหลังบ้าน ติดตั้งแอปแอดมินบนเซิร์ฟเวอร์ และข้อควรระวัง เป็นหน้า handoff สีกรมท่ากับชมพู คล้ายเอกสาร deploy guide">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f1e8,#161618);--surface:light-dark(#fffcf8,#1f1f23);--ink:light-dark(#1d2233,#f1ece4);--muted:light-dark(#4f566b,#bdb7ae);
+--line:light-dark(#e6ddd0,#34333a);--nav:light-dark(#16233a,#0e0e10);--navtext:#f1ece4;--navmuted:#a9b1c2;
+--pink:light-dark(#cf3f79,#f07aa8);--pinkink:light-dark(#a82a61,#f7a3c4);--pinksoft:light-dark(#fce6ef,#3a2230);
+--warn:light-dark(#9a5b00,#f0b45a);--warnsoft:light-dark(#fff1d6,#3a2e18);--ok:light-dark(#1f7a4d,#6fd3a0);--oksoft:light-dark(#dcf3e6,#1d3328);
+--code:light-dark(#16233a,#0b0b0d);--codetext:#e9e3da}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"Noto Sans Thai",sans-serif;line-height:1.15;margin:0}
+a{color:var(--pinkink)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{background:var(--nav);color:var(--navtext)}
+header.top .wrap{padding-block:clamp(28px,5vw,52px) 0}
+.brand{font:700 15px Anuphan,sans-serif;color:var(--navmuted)}.brand b{color:var(--navtext)}.brand span{color:#f07aa8}
+h1{font-size:clamp(32px,5vw,50px);margin-top:14px;color:var(--navtext)}
+.lead{max-width:62ch;color:#cfd5e1;margin:14px 0 0;font-size:17px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.08);color:var(--navtext)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#6fd3a0}.pill.w i{background:#f0b45a}
+.viewer{background:var(--surface);border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;overflow:hidden;color:var(--ink)}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.vbar h2{font-size:17px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.chips button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 14px "Noto Sans Thai",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.chips button:focus-visible,.btn:focus-visible,.copy:focus-visible,.seg button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.frame{position:relative;height:min(74vh,720px);background:var(--bg);display:grid;place-items:start center}
+.frame iframe{border:0;width:100%;height:100%;background:var(--bg);transition:width .2s}
+.frame.phone{padding:16px 0}.frame.phone iframe{width:390px;max-width:100%;border-radius:22px;border:8px solid var(--nav);height:calc(100% - 0px)}
+.vside{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:36px;padding:0 12px;border:0;background:transparent;color:var(--muted);font:600 13px "Noto Sans Thai",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pinksoft);color:var(--pinkink)}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:10px;background:var(--pink);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.cap{padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.cap b{color:var(--ink)}
+main section{padding-block:clamp(36px,6vw,64px);border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+h2.sec{font-size:clamp(24px,3.2vw,32px);max-width:28ch}
+.sub{color:var(--muted);margin:8px 0 0;max-width:68ch}
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:24px}
+.repo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.repo h3{font-size:18px}.repo .path{display:block;margin:6px 0 10px;color:var(--pinkink);font-weight:600}
+.repo p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.tag.ok{background:var(--oksoft);color:var(--ok)}
+button.look{border:0;cursor:pointer;font-family:inherit;min-height:32px;padding:4px 12px;background:var(--pinksoft);color:var(--pinkink)}
+button.look:focus-visible{outline:3px solid var(--pink);outline-offset:2px}.tag.w{background:var(--warnsoft);color:var(--warn)}
+.alert{margin-top:24px;display:flex;gap:12px;padding:16px 18px;border-radius:14px;background:var(--warnsoft);color:var(--ink)}
+.alert b{color:var(--warn)}
+ol.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+ol.steps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:28px;position:relative}
+ol.steps>li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--nav);color:var(--navtext);font:700 18px Anuphan,sans-serif}
+ol.steps h3{font-size:20px;margin-top:8px}
+ol.steps p,ol.steps ul{margin:8px 0 0;color:var(--muted)}
+ol.steps ul{padding-left:20px}
+.who{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font:600 12px "Noto Sans Thai",sans-serif;background:var(--pinksoft);color:var(--pinkink);vertical-align:middle}
+.code{position:relative;margin-top:12px}
+.code pre{margin:0;background:var(--code);color:var(--codetext);border-radius:12px;padding:14px 16px;padding-right:76px;font-size:14px;line-height:1.6}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f1ece4;font:600 13px "Noto Sans Thai",sans-serif;cursor:pointer}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:24px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.note h3{font-size:17px}.note p{margin:8px 0 0;color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--bg)}
+td:first-child{font-weight:600;white-space:nowrap}
+td a{font-weight:600}
+.new{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;background:var(--pinksoft);color:var(--pinkink)}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:500}.stack td:empty{display:none}
+.frame{height:68vh}.frame.phone{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){.frame iframe{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>UNEX</b> <span>Admin</span> · สำหรับโปรแกรมเมอร์</div>
+    <h1>แอปแอดมินพร้อมแล้ว เหลือแค่เอาขึ้นเซิร์ฟเวอร์</h1>
+    <p class="lead">โค้ดอยู่บน GitHub ครบทั้งหมดแล้ว ไม่ต้อง push เพิ่ม งานที่เหลือคือรวมโค้ดหลังบ้านเข้า master แล้วติดตั้งแอปแอดมินที่ admin.spubusmarketplace.com ด้านล่างกดดูหน้าตาแอปได้ทุกหน้า</p>
+    <div class="status">
+      <span class="pill"><i></i>หน้าเว็บ UI ใหม่ · อยู่บน main แล้ว</span>
+      <span class="pill w"><i></i>ภาพรวมหน้าคำสั่งซื้อ · รอ merge (PR #12)</span>
+      <span class="pill w"><i></i>หลังบ้าน · รอรวมเข้า master</span>
+      <span class="pill w"><i></i>แอปแอดมิน · รอติดตั้ง</span>
+    </div>
+    <div class="viewer" id="ui">
+      <div class="vbar">
+        <h2>หน้าตาแอปแอดมิน</h2>
+        <div class="vside">
+          <div class="seg" role="group" aria-label="ขนาดหน้าจอ">
+            <button type="button" id="vDesk" aria-pressed="true">คอม</button>
+            <button type="button" id="vPhone" aria-pressed="false">มือถือ</button>
+          </div>
+          <a class="btn" id="open" href="home.html">เปิดเต็มจอ</a>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="เลือกหน้า"></div>
+      <div class="frame" id="frame"><iframe id="view" title="ตัวอย่างหน้าแอดมิน" src="home.html"></iframe></div>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="latest">
+    <h2 class="sec">อัปเดตล่าสุด: แท็บ "ภาพรวม" ในหน้าคำสั่งซื้อ</h2>
+    <p class="sub">หน้าคำสั่งซื้อทั้งบนเว็บและในแอปแอดมิน เปิดมาเจอแท็บภาพรวมก่อน แบบเดียวกับตู้ของฉัน ไม่ต้องแก้ API</p>
+    <div class="repos">
+      <div class="repo">
+        <h3>เว็บ: คำสั่งซื้อของฉัน</h3>
+        <a class="path" href="https://github.com/EclipseNonZ/React-app-Test/pull/12">React-app-Test · Pull Request #12</a>
+        <p>การ์ด 4 ใบ (รอผู้ขายยืนยัน, รอนัดรับ, ยอดซื้อเดือนนี้, เกินเวลานัด) กับกล่องนัดรับที่กำลังจะถึง และคำขอซื้อที่รอผู้ขายตอบ แก้ order.jsx กับไฟล์ข้อความ th/en</p>
+        <button type="button" class="tag ok look" data-look="site/orders">ดูหน้าตา ↑</button>
+      </div>
+      <div class="repo">
+        <h3>แอดมิน: คำสั่งซื้อ</h3>
+        <a class="path" href="https://github.com/NOPEKKA/unex-admin/commit/3e02e35">unex-admin · commit 3e02e35 (บน main)</a>
+        <p>ตัวเลขตามสถานะ และกล่องเคสเลยเวลานัดกับผู้ขายไม่ตอบเกิน 24 ชม. พร้อมปุ่มทักฝั่งที่ช้า สองเคสนี้เป็นแท็บพร้อมจำนวนด้วย</p>
+        <button type="button" class="tag ok look" data-look="orders">ดูหน้าตา ↑</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2 class="sec">โค้ดอยู่ที่ไหน</h2>
+    <p class="sub">ทั้ง 3 repo เป็นแบบส่วนตัว ถ้ายังเปิดไม่ได้ ให้ขอเจ้าของเพิ่มชื่อเป็น collaborator ก่อน</p>
+    <div class="repos">
+      <div class="repo">
+        <h3>หน้าเว็บ (UI ใหม่)</h3>
+        <code class="path">EclipseNonZ/React-app-Test · main</code>
+        <p>หน้าขายของ สินค้า ตู้เสื้อผ้า ตั้งค่า สแกน สมัครผู้ขาย ศูนย์ช่วยเหลือ และหน้าแรกดึงแบนเนอร์จากหลังบ้าน ส่วนแท็บภาพรวมหน้าคำสั่งซื้ออยู่ใน PR #12</p>
+        <span class="tag ok">ขึ้น main แล้ว รอ deploy</span> <span class="tag w">PR #12 รอ merge</span>
+      </div>
+      <div class="repo">
+        <h3>หลังบ้าน (API)</h3>
+        <code class="path">EclipseNonZ/SuperSecretBackend_SUPERPRIVACY · admin-tools</code>
+        <p>endpoint ใหม่สำหรับแอปแอดมิน และล็อกอินแอดมิน 2 ขั้น แก้ 6 ไฟล์ใน src/ ไม่มี package ใหม่ ไม่ต้องแก้ฐานข้อมูล</p>
+        <span class="tag w">ยังไม่รวมเข้า master</span>
+      </div>
+      <div class="repo">
+        <h3>แอปแอดมิน (ตัวใหม่)</h3>
+        <code class="path">NOPEKKA/unex-admin · main</code>
+        <p>Next.js แยกจากเว็บหลัก รันที่พอร์ต 3002 ส่ง /api/* ต่อไปที่ API เอง ไม่ต้องแก้ CORS วิธีติดตั้งอยู่ใน README_TH.md</p>
+        <span class="tag w">ยังไม่ได้ติดตั้ง</span>
+      </div>
+    </div>
+    <div class="alert"><div><b>ต้องทำข้อ 2 กับข้อ 3 พร้อมกัน</b> เพราะพอหลังบ้านใหม่ขึ้นไป หน้าแอดมินเก่าในเว็บหลัก (systemConfig) จะใช้ไม่ได้ทันที ถ้ายังติดตั้งแอปแอดมินไม่ทัน ให้ใส่ <code>ADMIN_2FA=off</code> ใน .env ของหลังบ้านไว้ก่อน</div></div>
+  </section>
+
+  <section id="steps">
+    <h2 class="sec">ขั้นตอนเอาขึ้นเซิร์ฟเวอร์</h2>
+    <p class="sub">auto-deploy ของหลังบ้านตอนนี้พังอยู่ (ติด SSH publickey) ต้อง git pull แล้ว restart เองบนเซิร์ฟเวอร์</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div>
+        <h3>หน้าเว็บ: ตรวจ PR #12 แล้ว deploy main ตามปกติ</h3>
+        <p>ดูโค้ดและ merge <a href="https://github.com/EclipseNonZ/React-app-Test/pull/12">PR #12</a> (แท็บภาพรวมหน้าคำสั่งซื้อ) จากนั้นดึงโค้ดล่าสุดของ React-app-Test แล้ว build และ restart ตามวิธีเดิมที่ใช้อยู่</p>
+      </div></li>
+      <li><span class="n">2</span><div>
+        <h3>หลังบ้าน: รวม admin-tools เข้า master</h3>
+        <p>ตรวจโค้ดก่อนรวม ไฟล์ที่แก้: app.js, controllers/adminController.js, controllers/adminToolsController.js (ใหม่), middleware/authAdmin.js, routes/admin/adminAuthRoutes.js (ใหม่), routes/admin/adminRoutes.js</p>
+        <div class="code"><pre>git checkout master
+git pull
+git merge origin/admin-tools
+git push</pre><button class="copy" type="button">คัดลอก</button></div>
+        <p>จากนั้นบนเซิร์ฟเวอร์:</p>
+        <div class="code"><pre>git pull
+# restart backend ตามวิธีที่ใช้อยู่ เช่น pm2 restart &lt;ชื่อแอป&gt;</pre><button class="copy" type="button">คัดลอก</button></div>
+      </div></li>
+      <li><span class="n">3</span><div>
+        <h3>แอปแอดมิน: ติดตั้งที่ admin.spubusmarketplace.com</h3>
+        <ul>
+          <li>ตั้ง DNS ให้ <code>admin.spubusmarketplace.com</code> ชี้มาที่เซิร์ฟเวอร์</li>
+          <li>clone repo แล้วรัน (แอปฟังที่พอร์ต 3002)</li>
+        </ul>
+        <div class="code"><pre>git clone https://github.com/NOPEKKA/unex-admin.git
+cd unex-admin
+npm ci
+npm run build
+API_ORIGIN=https://api.spubusmarketplace.com npm start</pre><button class="copy" type="button">คัดลอก</button></div>
+        <p>ตั้ง nginx ให้ส่งต่อไปที่พอร์ต 3002 แล้วติด SSL ด้วย certbot</p>
+        <div class="code"><pre>server {
+  server_name admin.spubusmarketplace.com;
+  location / {
+    proxy_pass http://127.0.0.1:3002;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}</pre><button class="copy" type="button">คัดลอก</button></div>
+      </div></li>
+      <li><span class="n">4</span><div>
+        <h3>ทดสอบหลังติดตั้ง<span class="who">ทำกับเจ้าของ</span></h3>
+        <ul>
+          <li>ล็อกอินด้วยบัญชีแอดมิน แล้วใส่รหัส 6 หลักจากอีเมล</li>
+          <li>ลองเปิดทุกเมนู ดูว่าข้อมูลขึ้นครบ</li>
+          <li>เปิดหน้าแรกของเว็บ ดูว่าแบนเนอร์ที่ตั้งจากแอปแอดมินขึ้น</li>
+        </ul>
+      </div></li>
+    </ol>
+  </section>
+
+  <section id="notes">
+    <h2 class="sec">ข้อควรรู้ก่อนเปิดใช้</h2>
+    <div class="notes">
+      <div class="note"><h3>ล็อกอิน 2 ขั้น</h3><p>หลังใส่รหัสผ่าน ระบบส่งรหัส 6 หลักไปที่อีเมลแอดมิน ใช้ได้ 5 นาที ผิดได้ 5 ครั้ง ยืนยันแล้วใช้ได้ 12 ชั่วโมง เก็บใน Redis และคุกกี้ adm2fa</p></div>
+      <div class="note"><h3>ระบบส่งอีเมลต้องใช้ได้</h3><p>ถ้าเซิร์ฟเวอร์ส่งอีเมลไม่ได้ แอดมินจะเข้าไม่ได้ ให้เช็กคิวอีเมลก่อนเปิด หรือใช้ ADMIN_2FA=off ชั่วคราว</p></div>
+      <div class="note"><h3>ใครเข้าได้บ้าง</h3><p>เฉพาะบัญชีที่ role = 'admin' ในตาราง users แชทช่วยเหลือจะเห็นเฉพาะบัญชีเดียวกับ NEXT_PUBLIC_ADMIN_ID ของเว็บหลัก</p></div>
+      <div class="note"><h3>ยังไม่ได้ทดสอบกับข้อมูลจริง</h3><p>ทดสอบทุกปุ่มกับข้อมูลจำลองแล้ว แต่ยังไม่ได้ลองกับฐานข้อมูลและ Redis จริง เพราะ API จริงยังไม่มี endpoint ใหม่</p></div>
+    </div>
+  </section>
+
+  <section id="pages">
+    <h2 class="sec">แต่ละหน้าทำอะไร และใช้ API ไหน</h2>
+    <p class="sub">กดชื่อหน้าเพื่อดูหน้าตาด้านบน</p>
+    <table class="stack">
+      <thead><tr><th>หน้า</th><th>ทำอะไรได้</th><th>API</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section id="later">
+    <h2 class="sec">เรื่องที่ควรแก้ต่อ (ไม่เร่งด่วน)</h2>
+    <div class="notes">
+      <div class="note"><h3>OTP ตอนสมัครหลุดลง log</h3><p>หลังบ้านพิมพ์รหัส OTP ตอนสมัครสมาชิกลง log แบบอ่านได้ตรง ๆ ควรลบออก</p></div>
+      <div class="note"><h3>คนโดนแบนยังใช้งานต่อได้</h3><p>การล็อกอินเดิมของคนที่โดนแบนยังใช้ได้จนกว่าจะหมดอายุ ควรตัด session ทันทีที่แบน</p></div>
+      <div class="note"><h3>ชื่อธนาคารภาษาไทยว่าง</h3><p>ข้อมูลธนาคารบนเว็บจริงยังไม่มีชื่อภาษาไทย เติมได้จากหน้าตั้งค่าระบบในแอปแอดมิน</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">ตัวอย่างหน้าจอด้านบนใช้ข้อมูลสมมติ ไม่ได้ต่อกับเว็บจริง</footer>
+
+<script>
+{
+const pages=[
+ ["site/orders","เว็บ: คำสั่งซื้อของฉัน","หน้าเว็บฝั่งผู้ซื้อ แท็บภาพรวมใหม่ (PR #12) กดการ์ดหรือแท็บเพื่อสลับหน้าได้","",1],
+ ["home","ภาพรวม","ผู้ใช้ สินค้า คำสั่งซื้อ ค่าธรรมเนียม กราฟ 6 เดือน","loadStats, revenue-summary",0],
+ ["sellers","ยืนยันผู้ขาย","ดูบัตรนักศึกษา อนุมัติ หรือปฏิเสธพร้อมเหตุผล","getSellerRequests, approveSeller, rejectSeller",0],
+ ["orders","คำสั่งซื้อ","แท็บภาพรวม: ตัวเลขตามสถานะ และเคสเลยเวลานัดกับผู้ขายไม่ตอบเกิน 24 ชม. ทักผู้ซื้อหรือผู้ขายได้ทันที","loadStats, orders",1],
+ ["products","รายการสินค้า","ค้นหา ซ่อนหรือแสดง แก้ชื่อและราคา","products, PATCH products/:id",1],
+ ["reports","รายงานสินค้า","ปิดรายการ ยกเลิกรายงาน หรือปิดรายการพร้อมระงับร้าน","loadReportItems, solveReport",0],
+ ["shops","ร้านค้า","ดูสินค้าและออเดอร์ของร้าน ระงับหรือเปิดร้าน","shops, getShopProducts, getShopOrders, suspendShop, activateShop",0],
+ ["users","ผู้ใช้","พักบัญชี แบนถาวร ยกเลิกแบน ยกเลิกพักบัญชี","loadUserInfo, suspendUser, banUser, unbanUser, unsuspendUser",1],
+ ["coupons","คูปองส่วนลด","สร้างโค้ด ปิดโค้ด ดูประวัติการใช้","CodeList, createCode, expireCode, code-history",0],
+ ["announce","ประกาศ","ส่งข้อความเข้ากระดิ่งของทุกคนหรือเฉพาะผู้ขาย เลือกส่ง LINE ได้","announce",1],
+ ["chat","แชทช่วยเหลือ","ตอบแชทที่ผู้ใช้ส่งมาหาแอดมิน","/api/chat/*",0],
+ ["banner","แบนเนอร์","เปลี่ยนรูปแบนเนอร์หน้าแรก โหมดสว่างและมืด","getUploadBannerImageURL, setBannerImage",0],
+ ["settings","ตั้งค่าระบบ","จุดนัดรับ หมวดหมู่ คณะและสาขา ธนาคาร","locations, PATCH locations/:id, PATCH categories/:id, majors, support-banks",1],
+ ["audit","บันทึกการทำงาน","ดู audit log กรองตามวันและการกระทำ","audit-logs",0]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById('chips'),view=document.getElementById('view'),open=document.getElementById('open'),cap=document.getElementById('cap'),frame=document.getElementById('frame');
+chips.innerHTML=pages.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="false">${esc(p[1])}</button>`).join('');
+document.getElementById('rows').innerHTML=pages.filter(p=>!p[0].startsWith('site/')).map(p=>`<tr><td><a href="#ui" data-go="${p[0]}">${esc(p[1])}</a>${p[4]?'<span class="new">ใหม่</span>':''}</td><td>${esc(p[2])}</td><td><code>${esc(p[3])}</code></td></tr>`).join('');
+function show(id){
+  const p=pages.find(x=>x[0]===id)||pages[0];
+  view.src=p[0]+'.html';open.href=p[0]+'.html';
+  cap.innerHTML=`<b>${esc(p[1])}</b> · ${esc(p[2])}`;
+  for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.p===p[0]);
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
+document.querySelectorAll('.look').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.look);document.getElementById('ui').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+document.getElementById('rows').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)show(a.dataset.go)});
+const vD=document.getElementById('vDesk'),vP=document.getElementById('vPhone');
+function size(phone){frame.classList.toggle('phone',phone);vD.setAttribute('aria-pressed',!phone);vP.setAttribute('aria-pressed',phone)}
+vD.addEventListener('click',()=>size(false));vP.addEventListener('click',()=>size(true));
+if(innerWidth<600)size(true);
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.previousElementSibling.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='คัดลอกแล้ว'}catch{b.textContent='คัดลอกไม่ได้'}
+  setTimeout(()=>b.textContent='คัดลอก',1600);
+}));
+show('site/orders');
+}
+</script>
+</body>
+</html>
